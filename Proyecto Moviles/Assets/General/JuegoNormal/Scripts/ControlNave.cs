@@ -1,48 +1,43 @@
 using UnityEngine;
+
 public class ControlNave : MonoBehaviour
 {
+    [SerializeField] private Camera targetCamera;
+    [SerializeField] private float minX = -4f;
+    [SerializeField] private float maxX = 4f;
 
-    [SerializeField] float sensibilidad = 0.01f; //Sensibilidad de movimiento
-    [SerializeField] float Xmin = -4f; //Rango del eje X por el que la nave se moverá
-    [SerializeField] float Xmax = 4f;
-
-    //Variables para probar el juego con ratón
-    private Vector3 ultPos; 
-    private bool estaArrastrando; 
-    // Update is called once per frame
-    void Update()
+    private void Awake()
     {
-        if(Input.touchCount > 0) //Comprueba si se está tocando la pantalla
+        if (targetCamera == null)
         {
-            Touch toque = Input.GetTouch(0); //Guarda el primer toque
-            if(toque.phase == TouchPhase.Moved) //Si se ha movido 
-            {
-                MoverPorX(toque.deltaPosition.x * sensibilidad); //Calcula la distancia movida y aplica la sensibilidad llamando a MoverPorX para desplazar la nave
-            }
-            return; //Impide pasar a la lógica de ratón
-        }
-
-        if(Input.GetMouseButtonDown(0)) //Detecta si el ratón ha pinchado sobre la nave
-        {
-            estaArrastrando = true; 
-            ultPos = Input.mousePosition; //Guardamos la posición donde el ratón está y confirmamos que está arrastrando
-        }
-        else if(Input.GetMouseButton(0) && estaArrastrando) //Si el ratón se mueve
-        {
-            float Xdelta = Input.mousePosition.x - ultPos.x; //Calcula la x recorrida
-            ultPos = Input.mousePosition; //La última posición ahora es la actual
-            MoverPorX(Xdelta *  sensibilidad); //Se aplica sensibilidad a la x recorrida y se mueve la nave
-        }
-        else if(Input.GetMouseButtonUp(0))
-        {
-            estaArrastrando = false; //Cuando dejamos de clicar, no arrastra
+            targetCamera = Camera.main;
         }
     }
 
-    public void MoverPorX(float Xdelta) //Movimiento de la nave
+    private void Update()
     {
-        Vector3 pos = transform.position;   //Pos actual guardada
-        pos.x = Mathf.Clamp(Xdelta, Xmin, Xmax); //Adapta la x recorrida al rango definido y mueve la nave
-        transform.position = pos;  //Guarda la nueva posición
+        bool pointerDown = false;
+        Vector3 screenPos = Vector3.zero;
+
+        if (Input.touchCount > 0)
+        {
+            pointerDown = true;
+            screenPos = Input.GetTouch(0).position;
+        }
+        else if (Input.GetMouseButton(0))
+        {
+            pointerDown = true;
+            screenPos = Input.mousePosition;
+        }
+
+        if (!pointerDown || targetCamera == null) return;
+
+        // Distancia desde la c�mara hasta el plano Z (o distancia al frente) donde est� la nave
+        float depth = Mathf.Abs(transform.position.z - targetCamera.transform.position.z);
+        Vector3 worldPoint = targetCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
+
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Clamp(worldPoint.x, minX, maxX);
+        transform.position = pos;
     }
 }

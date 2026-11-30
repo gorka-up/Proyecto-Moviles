@@ -284,6 +284,7 @@ GameObject:
   - component: {fileID: 891608085}
   - component: {fileID: 891608084}
   - component: {fileID: 891608086}
+  - component: {fileID: 891608087}
   m_Layer: 0
   m_Name: Nave
   m_TagString: Untagged
@@ -372,14 +373,32 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 891608083}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3aef8eefc2fe9d4788ea172bbab1bdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlNave
   sensibilidad: 0.01
-  Xmin: -200
-  Xmax: 200
+  smoothSpeed: 22
+  deadzonePixels: 0.5
+  maxDeltaPerFrame: 1.2
+  Xmin: -10
+  Xmax: 10
+--- !u!114 &891608087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891608083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca135b8a536b30d41b20014404d6556f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipDirectPointerX
+  targetCamera: {fileID: 1881533058}
+  minX: -1.5
+  maxX: 1.5
 --- !u!1 &1123901209
 GameObject:
   m_ObjectHideFlags: 0
