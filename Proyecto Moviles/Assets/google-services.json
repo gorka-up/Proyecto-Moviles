@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "31516998788",
+    "project_id": "into-the-verse-5adc6",
+    "storage_bucket": "into-the-verse-5adc6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:31516998788:android:8deb6dfbaf53896b28d6d1",
+        "android_client_info": {
+          "package_name": "com.grupobusg.proyectomoviles"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQ89CZlGZ9EDNEDlqpi8wQU6-TSp_1Dh8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
