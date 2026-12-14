@@ -1,43 +1,91 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D))]
 public class ControlNave : MonoBehaviour
 {
-    [SerializeField] private Camera targetCamera;
-    [SerializeField] private float minX = -4f;
-    [SerializeField] private float maxX = 4f;
+    public Camera targetCamera;
+    [Min(1)] public float velocidad = 14f;
+    public PartidaNormal partida;
+    public GameObject escudo;
+
+    [HideInInspector] public float TiempoEscudo;
+
+    private Rigidbody2D cuerpo;
+    private float destinoX;
+    private float margenNave;
 
     private void Awake()
     {
-        if (targetCamera == null)
-        {
-            targetCamera = Camera.main;
-        }
+        cuerpo = GetComponent<Rigidbody2D>();
+        destinoX = cuerpo.position.x;
+
+        PolygonCollider2D forma = GetComponent<PolygonCollider2D>();
+        margenNave = forma.bounds.extents.x + 0.09f;
     }
 
-    private void Update()
+    public void MoverHacia(Vector2 toque)
     {
-        bool pointerDown = false;
-        Vector3 screenPos = Vector3.zero;
+        Vector3 punto = targetCamera.ScreenToWorldPoint(toque);
+        destinoX = punto.x;
+    }
 
-        if (Input.touchCount > 0)
+    private void FixedUpdate()
+    {
+        if (TiempoEscudo > 0f)
         {
-            pointerDown = true;
-            screenPos = Input.GetTouch(0).position;
+            TiempoEscudo -= Time.fixedDeltaTime;
+            if (TiempoEscudo <= 0f)
+            {
+                QuitarEscudo();
+            }
         }
-        else if (Input.GetMouseButton(0))
+
+        // Deja espacio para que las alas no salgan de la pantalla.
+        float mitadPantalla = targetCamera.orthographicSize * targetCamera.aspect;
+        float limite = Mathf.Max(0f, mitadPantalla - margenNave);
+        float centro = targetCamera.transform.position.x;
+        destinoX = Mathf.Clamp(destinoX, centro - limite, centro + limite);
+
+        Vector2 posicion = cuerpo.position;
+        float paso = velocidad * Time.fixedDeltaTime;
+        posicion.x = Mathf.MoveTowards(posicion.x, destinoX, paso);
+        cuerpo.MovePosition(posicion);
+    }
+
+    public void ActivarEscudo(float segundos)
+    {
+        TiempoEscudo = segundos;
+        escudo.SetActive(true);
+    }
+
+    private void QuitarEscudo()
+    {
+        TiempoEscudo = 0f;
+        escudo.SetActive(false);
+    }
+
+    private void OnTriggerEnter2D(Collider2D otro)
+    {
+        if (Time.timeScale == 0f) return;
+
+        Potenciador premio = otro.GetComponent<Potenciador>();
+        if (premio != null)
         {
-            pointerDown = true;
-            screenPos = Input.mousePosition;
+            partida.Recoger(premio);
+            return;
         }
 
-        if (!pointerDown || targetCamera == null) return;
+        Meteorito roca = otro.GetComponent<Meteorito>();
+        if (roca == null) return;
 
-        // Distancia desde la cámara hasta el plano Z (o distancia al frente) donde está la nave
-        float depth = Mathf.Abs(transform.position.z - targetCamera.transform.position.z);
-        Vector3 worldPoint = targetCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
-
-        Vector3 pos = transform.position;
-        pos.x = Mathf.Clamp(worldPoint.x, minX, maxX);
-        transform.position = pos;
+        if (TiempoEscudo > 0f)
+        {
+            QuitarEscudo();
+            Destroy(roca.gameObject);
+        }
+        else
+        {
+            partida.Terminar();
+        }
     }
 }
