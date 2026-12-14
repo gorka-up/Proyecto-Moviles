@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="CesiumForUnity.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="CesiumTests.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="CesiumEditorTests.csproj" />
+</Solution>
