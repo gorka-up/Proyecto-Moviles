@@ -1,58 +1,115 @@
+using TMPro;
 using UnityEngine;
-using TMPro; 
 
 public class ScoreAndSpeed : MonoBehaviour
 {
-    [SerializeField] private Renderer backgroundRenderer;
-    [SerializeField] private TMP_Text scoreText; 
-    [Header("Configuración de Velocidad y Distancia")]
-    [SerializeField] private float baseSpeed = 5f;          // 5 metros por segundo al empezar
-    [SerializeField] private float speedStep = 1.5f;        // Cuánto sube la velocidad cada 1000m
-    [SerializeField] private float maxSpeed = 25f;
-    [SerializeField] private float metersPerMilestone = 1000f;
-    [SerializeField] private float scrollVisualFactor = 0.05f; // Ajusta la velocidad visual del UV
-    [SerializeField] private float scoreMultiplier = 10f;
+    public Renderer backgroundRenderer;
+    public Camera camara;
+    public TMP_Text scoreText;
+
+    [Header("Velocidad y distancia")]
+    public float baseSpeed = 5f;
+    public float speedStep = 1.5f;
+    public float maxSpeed = 25f;
+    [Min(1)] public float metersPerMilestone = 200f;
+    public float scrollVisualFactor = 0.05f;
+    public float scoreMultiplier = 5f;
+
+    [HideInInspector] public float Dificultad;
+    [HideInInspector] public float TiempoDoble;
+
     private float totalDistance;
-    private float currentSpeed;
-    private Vector2 textureOffset;
+    private float puntosExtra;
+    private float velocidad;
+    private Material fondo;
+    private float aspecto;
+    private Vector2 desplazamiento;
 
     private void Awake()
     {
-        if (backgroundRenderer == null)
-        {
-            backgroundRenderer = GetComponent<Renderer>();
-        }
-        currentSpeed = baseSpeed;
+        velocidad = baseSpeed;
+        fondo = backgroundRenderer.material;
+        AjustarFondo();
     }
 
     private void Update()
     {
-        // 1. Calcular el nivel de velocidad según los tramos de 1000m alcanzados
-        int milestonesReached = Mathf.FloorToInt(totalDistance / metersPerMilestone);
-        currentSpeed = baseSpeed + (milestonesReached * speedStep);
-        currentSpeed = Mathf.Min(currentSpeed, maxSpeed);
-        // 2. Avanzar la distancia (score) en función del tiempo
-        float deltaDistance = currentSpeed * Time.deltaTime;
-        totalDistance += deltaDistance;
-
-        // 3. Mover la textura del fondo sincronizada con la velocidad actual
-        if (backgroundRenderer != null)
+        if (aspecto != camara.aspect)
         {
-            textureOffset.y += currentSpeed * scrollVisualFactor * Time.deltaTime;
-            // Evita que el número crezca infinitamente tras mucho tiempo jugando
-            textureOffset.y %= 1f;
-            backgroundRenderer.material.mainTextureOffset = textureOffset;
+            AjustarFondo();
         }
 
-        // 4. Actualizar el texto en pantalla (mostrando metros enteros)
-        if (scoreText != null)
+        if (Time.timeScale == 0f) return;
+
+        float avance = velocidad * Time.deltaTime;
+        totalDistance += avance * scoreMultiplier;
+
+        if (TiempoDoble > 0f)
         {
-            int scoreToDisplay = Mathf.FloorToInt(totalDistance * scoreMultiplier);
-            scoreText.text = scoreToDisplay.ToString() + " m";
+            float segundos = Mathf.Min(Time.deltaTime, TiempoDoble);
+            puntosExtra += velocidad * segundos * scoreMultiplier;
+            TiempoDoble -= segundos;
         }
+
+        ActualizarVelocidad();
+        MoverFondo(avance);
+        scoreText.SetText("{0} m", GetScore());
     }
 
-    // Método útil si luego quieres reiniciar la partida o consultar el score
-    public int GetScore() => Mathf.FloorToInt(totalDistance);
+    public void ActivarDoble(float segundos)
+    {
+        TiempoDoble = segundos;
+    }
+
+    public int GetScore()
+    {
+        return Mathf.FloorToInt(totalDistance + puntosExtra);
+    }
+
+    private void ActualizarVelocidad()
+    {
+        // El x2 suma puntos, pero no adelanta el siguiente tramo de 200 m.
+        int tramos = Mathf.FloorToInt(totalDistance / metersPerMilestone);
+        velocidad = baseSpeed + tramos * speedStep;
+        if (velocidad > maxSpeed) velocidad = maxSpeed;
+
+        Dificultad = Mathf.InverseLerp(baseSpeed, maxSpeed, velocidad);
+    }
+
+    private void MoverFondo(float avance)
+    {
+        desplazamiento.y += avance * scrollVisualFactor;
+        // Al llegar al final de la imagen, el fondo se repite.
+        desplazamiento.y = desplazamiento.y % 1f;
+        fondo.mainTextureOffset = desplazamiento;
+    }
+
+    private void AjustarFondo()
+    {
+        aspecto = camara.aspect;
+        float alto = camara.orthographicSize * 2f;
+        float ancho = alto * aspecto;
+        backgroundRenderer.transform.localScale = new Vector3(ancho, alto, 1f);
+
+        // Recorta la imagen sin estirarla al girar el móvil.
+        float proporcion = aspecto * fondo.mainTexture.height / fondo.mainTexture.width;
+        Vector2 recorte = Vector2.one;
+        if (proporcion < 1f)
+        {
+            recorte.x = proporcion;
+        }
+        else
+        {
+            recorte.y = 1f / proporcion;
+        }
+
+        fondo.mainTextureScale = recorte;
+        desplazamiento.x = (1f - recorte.x) / 2f;
+        fondo.mainTextureOffset = desplazamiento;
+    }
+
+    private void OnDestroy()
+    {
+        Destroy(fondo);
+    }
 }
-//Mathf.FloorToInt es una función que redondea floats para convertirlos a enteros, pues el score sube por enteros y la cantidad de veces llegadas a 1000 m también 

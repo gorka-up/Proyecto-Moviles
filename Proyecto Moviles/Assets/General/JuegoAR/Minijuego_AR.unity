@@ -240,6 +240,9 @@ GameObject:
   m_Component:
   - component: {fileID: 596758934}
   - component: {fileID: 596758933}
+  - component: {fileID: 596758936}
+  - component: {fileID: 596758935}
+  - component: {fileID: 596758937}
   m_Layer: 0
   m_Name: XR Origin
   m_TagString: Untagged
@@ -280,6 +283,55 @@ Transform:
   - {fileID: 277939457}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &596758935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596758932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450d2f982019d4e48908cadb97d77eb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiImageTracker
+  referenceLibrary: {fileID: 11400000, guid: dc572ed7e0cdc1a449e2f2bf4ae1b0b4, type: 2}
+  prefabsList:
+  - ImagenesInvocacion: SummonCircle2
+    prefab: {fileID: 3865708173158745589, guid: 35f46ec05734d714e907b967770534e8, type: 3}
+--- !u!114 &596758936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596758932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dea56a9eaadd1c439095de4f9a371cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARTrackedImageManager
+  <trackablesChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SerializedLibrary: {fileID: 11400000, guid: dc572ed7e0cdc1a449e2f2bf4ae1b0b4, type: 2}
+  m_MaxNumberOfMovingImages: 0
+  m_TrackedImagePrefab: {fileID: 0}
+--- !u!114 &596758937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596758932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18509a364a950a340aa0609aacdaf9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MobileShoot
+  prefabMovil: {fileID: 5107064339773858870, guid: 9392fd9a318f3b542819558f71e06872, type: 3}
+  fuerzaDisparo: 500
+  camaraAR: {fileID: 1722361130}
 --- !u!1 &1345565689
 GameObject:
   m_ObjectHideFlags: 0
@@ -549,8 +601,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4966719baa26e4b0e8231a24d9bd491a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARCameraManager
-  m_FocusMode: 1
-  m_LightEstimationMode: 0
+  m_FocusMode: -1
+  m_LightEstimationMode: -1
   m_AutoFocus: 1
   m_ImageStabilization: 0
   m_LightEstimation: 0
