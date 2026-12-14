@@ -18,5 +18,8 @@ EditorBuildSettings:
     path: Assets/General/JuegoAR/Minijuego_AR.unity
     guid: 5583cd7a7cb98e14c87c02a7cec0bf89
   m_configObjects:
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: d53e4bb99bdeb23448d7f65d74af5322, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 9114f41daa932a5458fe9a2fe34b5ee4, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1d6bed72548a17048a47ce4cac4d0125, type: 2}
   m_UseUCBPForAssetBundles: 0
