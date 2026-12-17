@@ -1,10 +1,12 @@
 using UnityEngine;
+using System.Collections;
 
 public class MobileShoot : MonoBehaviour
 {
     [SerializeField] GameObject prefabMovil;
     [SerializeField] float fuerzaDisparo;
     [SerializeField] Camera camaraAR;
+    public bool isStunned = false;
 
     private void Start()
     {
@@ -26,6 +28,8 @@ public class MobileShoot : MonoBehaviour
 
     public void Shoot()
     {
+        if (isStunned) return;
+
         Vector3 bulletInstance = camaraAR.transform.position + camaraAR.transform.forward * 0.15f;
         GameObject proyectil = Instantiate(prefabMovil, bulletInstance, camaraAR.transform.rotation);
 
@@ -38,4 +42,15 @@ public class MobileShoot : MonoBehaviour
         Destroy(proyectil, 3f);
     }
 
+    public void applyStun(float duration)
+    {
+        StartCoroutine(Stunned(duration));
+    }
+
+    private IEnumerator Stunned(float duracion)
+    {
+        isStunned = true;
+        yield return new WaitForSeconds(duracion);
+        isStunned = false;
+    }
 }
