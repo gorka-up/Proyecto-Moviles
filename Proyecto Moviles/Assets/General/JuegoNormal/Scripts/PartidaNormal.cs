@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -116,6 +117,7 @@ public class PartidaNormal : MonoBehaviour, IPointerDownHandler, IDragHandler, I
 
         titulo.text = "FIN DE PARTIDA";
         MostrarPanel(false);
+        SavePoints(puntos);
     }
 
     public void Pausar()
@@ -205,5 +207,22 @@ public class PartidaNormal : MonoBehaviour, IPointerDownHandler, IDragHandler, I
         float escalaY = espacioVentana.y / marco.rect.height;
         float escala = Mathf.Min(escalaX, escalaY) * 0.86f;
         marco.localScale = Vector3.one * escala;
+    }
+
+    private async void SavePoints(int puntos)
+    {
+        if (GoogleAuthManager.Instance == null || !GoogleAuthManager.Instance.isSignedIn)
+        {
+            return;
+        }
+
+        try
+        {
+            bool record = await FirestoreManager.Instance.SaveScoreAsync("Spaceship", puntos);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("ERROR GUARDAR PUNTUACION SPACESHIP: " + e.Message);
+        }
     }
 }
