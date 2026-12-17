@@ -20,17 +20,4 @@ public class GestorMenu : MonoBehaviour
     {
         SceneManager.LoadScene("Minijuego_Normal");
     }
-
-
-    // Método para activar el texto y cuando le vuelvas a dar se desactiva
-
-
-    public void ActivarTexto()
-    {
-        texto.SetActive(!texto.activeSelf);
-
-    }
-
-
-
 }

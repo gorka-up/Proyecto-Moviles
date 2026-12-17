@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id,@string/default_android_client_id,@string/default_web_client_id">
+  <string name="gcm_defaultSenderId" translatable="false">799372017613</string>
+  <string name="google_storage_bucket" translatable="false">juegomoviles.firebasestorage.app</string>
+  <string name="project_id" translatable="false">juegomoviles</string>
+  <string name="google_api_key" translatable="false">AIzaSyBztfYEMZYkicIlyc5DBpxVhcB3q4UZbtI</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBztfYEMZYkicIlyc5DBpxVhcB3q4UZbtI</string>
+  <string name="google_app_id" translatable="false">1:799372017613:android:389663d19f297dcce10e84</string>
+  <string name="default_android_client_id" translatable="false">799372017613-d9bbvrjnnvifkhrg8bgb4k3kn2mra9d1.apps.googleusercontent.com</string>
+  <string name="default_web_client_id" translatable="false">799372017613-77oep2b8hrl68i6fuh0eb6qjllcg6c21.apps.googleusercontent.com</string>
+</resources>

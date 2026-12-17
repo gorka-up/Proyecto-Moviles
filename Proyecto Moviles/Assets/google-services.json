@@ -1,26 +1,44 @@
 {
   "project_info": {
-    "project_number": "31516998788",
-    "project_id": "into-the-verse-5adc6",
-    "storage_bucket": "into-the-verse-5adc6.firebasestorage.app"
+    "project_number": "799372017613",
+    "project_id": "juegomoviles",
+    "storage_bucket": "juegomoviles.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:31516998788:android:8deb6dfbaf53896b28d6d1",
+        "mobilesdk_app_id": "1:799372017613:android:389663d19f297dcce10e84",
         "android_client_info": {
           "package_name": "com.grupobusg.proyectomoviles"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "799372017613-d9bbvrjnnvifkhrg8bgb4k3kn2mra9d1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.grupobusg.proyectomoviles",
+            "certificate_hash": "c8d03ec44d10121503b0559b4942fb8c284aa685"
+          }
+        },
+        {
+          "client_id": "799372017613-77oep2b8hrl68i6fuh0eb6qjllcg6c21.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDQ89CZlGZ9EDNEDlqpi8wQU6-TSp_1Dh8"
+          "current_key": "AIzaSyBztfYEMZYkicIlyc5DBpxVhcB3q4UZbtI"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "799372017613-77oep2b8hrl68i6fuh0eb6qjllcg6c21.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

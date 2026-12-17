@@ -1,0 +1,9 @@
+<dependencies>
+  <androidPackages>
+    <androidPackage spec="androidx.credentials:credentials:1.6.0" />
+    <androidPackage spec="androidx.credentials:credentials-play-services-auth:1.6.0" />
+    <androidPackage spec="com.google.android.libraries.identity.googleid:googleid:1.2.0" />
+    <androidPackage spec="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2" />
+    <androidPackage spec="org.jetbrains.kotlin:kotlin-stdlib:2.2.21" />
+  </androidPackages>
+</dependencies>
