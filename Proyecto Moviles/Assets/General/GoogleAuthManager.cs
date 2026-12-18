@@ -44,11 +44,16 @@ public class GoogleAuthManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    // Cada frame comprueba si ha cambiado la cuenta (entrar, salir o sesión recordada al abrir la app).
+    //Comprobamos si ha cambiado de cuenta
     private void Update()
     {
         string uid = user?.UserId;
-        if (uid == lastUid) return;
+
+        if (uid == lastUid)
+        {
+            return;
+        }
+
         lastUid = uid;
         onSessionChanged?.Invoke();
     }
@@ -56,7 +61,7 @@ public class GoogleAuthManager : MonoBehaviour
     //Inicio sessoin google
     public void SignInWithGoogle()
     {
-        AarCall("startSignIn", true);
+        AARCall("startSignIn", true);
     }
 
     //inicio de sesion anonimo
@@ -77,10 +82,11 @@ public class GoogleAuthManager : MonoBehaviour
     {
         FirebaseManager.Instance.auth.SignOut();
 
-        AarCall("clearCredentialState", false);
+        AARCall("clearCredentialState", false);
     }
 
-    private void AarCall(string method, bool sendClientId)
+    //llama a AAR de google
+    private void AARCall(string method, bool sendClientId)
     {
         try
         {
