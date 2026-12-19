@@ -19,11 +19,6 @@ public class MobileShoot : MonoBehaviour
         {
             Shoot();
         }
-
-        else if (Input.GetMouseButtonDown(0))
-        {
-            Shoot();
-        }
     }
 
     public void Shoot()

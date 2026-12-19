@@ -60,7 +60,7 @@ public class FirestoreManager : MonoBehaviour
     }
 
     //guarda la puntuacion si es tu bestscore
-    public async Task<bool> SaveScoreAsync(string game, long score, bool lowerIsBetter = false)
+    public async Task<bool> SaveScoreAsync(string game, long score)
     {
         var playerData = FirebaseManager.Instance.dataBase.Collection("ranking").Document(game).Collection("scores").Document(GoogleAuthManager.Instance.user.UserId);
 
@@ -87,7 +87,7 @@ public class FirestoreManager : MonoBehaviour
     }
 
     //Decuelve la data de scores ordenada
-    public async Task<List<string>> GetRankingAsync(string game, bool lowerIsBetter = false)
+    public async Task<List<string>> GetRankingAsync(string game)
     {
         CollectionReference scores = FirebaseManager.Instance.dataBase.Collection("ranking").Document(game).Collection("scores");
 
