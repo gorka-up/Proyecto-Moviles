@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class EnemyManager : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private float shootForce = 20f;
     [SerializeField] private float fireRate = 5f;
     [SerializeField] float currentHealth;
+
+    private static float score = 1000;
 
     private Renderer enemyRenderer;
     private float timer;
@@ -35,6 +38,8 @@ public class EnemyManager : MonoBehaviour
             timer = 0f;
             Shoot(targetPos);
         }
+
+        score -= Time.deltaTime;
     }
 
     private void Shoot(Vector3 targetPos)
@@ -63,6 +68,7 @@ public class EnemyManager : MonoBehaviour
 
             if (enemyHealth <= 0f)
             {
+                SaveScore();
                 Destroy(gameObject);
             }
         }
@@ -75,6 +81,24 @@ public class EnemyManager : MonoBehaviour
             enemyRenderer.material.color = Color.red;
             yield return new WaitForSeconds(0.5f);
             enemyRenderer.material.color = Color.gray;
+        }
+    }
+
+    private async void SaveScore()
+    {
+
+        if (score == 0 || !GoogleAuthManager.Instance.isSignedIn)
+        {
+            return;
+        }
+
+        try
+        {
+            await FirestoreManager.Instance.SaveScoreAsync("AR", (long)score);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError("ERROR AL SUBIR LA PUNTUACIÓN AR: " + e.Message);
         }
     }
 }
