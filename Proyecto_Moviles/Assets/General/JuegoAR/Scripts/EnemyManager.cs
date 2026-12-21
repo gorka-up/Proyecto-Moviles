@@ -17,7 +17,7 @@ public class EnemyManager : MonoBehaviour
     private Renderer enemyRenderer;
     private float timer;
     public EnemyHealthUI ui;
-
+    public TMPro.TextMeshProUGUI scoreText;
     private void Awake()
     {
         currentHealth = enemyHealth;
@@ -31,8 +31,9 @@ public class EnemyManager : MonoBehaviour
 
         Vector3 targetPos = jugador.position + Vector3.up;
         transform.LookAt(targetPos);
-
+        float tiempo = Time.deltaTime;
         timer += Time.deltaTime;
+
         if (timer >= fireRate)
         {
             timer = 0f;
@@ -40,6 +41,10 @@ public class EnemyManager : MonoBehaviour
         }
 
         score -= Time.deltaTime;
+
+        int minutes = Mathf.FloorToInt(tiempo / 60);
+        int seconds = Mathf.FloorToInt(tiempo % 60);
+        scoreText.text = $"{minutes:00}:{seconds:00}";
     }
 
     private void Shoot(Vector3 targetPos)
