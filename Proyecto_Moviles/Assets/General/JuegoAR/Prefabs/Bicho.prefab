@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1340927906868984910}
   - component: {fileID: 2238112849801832407}
   - component: {fileID: 3318150201431477892}
-  - component: {fileID: 6893361744341707763}
   m_Layer: 5
   m_Name: HealthFill
   m_TagString: Untagged
@@ -77,20 +76,6 @@ MonoBehaviour:
   m_FillOrigin: 1
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6893361744341707763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182233708457872533}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93083d9013527b349a7cf12f9c871206, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthUI
-  healthFill: {fileID: 3318150201431477892}
-  healthText: {fileID: 0}
 --- !u!1 &3022082918400547622
 GameObject:
   m_ObjectHideFlags: 0
@@ -103,6 +88,7 @@ GameObject:
   - component: {fileID: 6487944384784989191}
   - component: {fileID: 1481290857759194290}
   - component: {fileID: 5593683037948470753}
+  - component: {fileID: 3852445129004302208}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -193,6 +179,20 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &3852445129004302208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3022082918400547622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93083d9013527b349a7cf12f9c871206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthUI
+  healthFill: {fileID: 3318150201431477892}
+  healthText: {fileID: 3238574892231565155}
 --- !u!1 &3865708173158745589
 GameObject:
   m_ObjectHideFlags: 0
