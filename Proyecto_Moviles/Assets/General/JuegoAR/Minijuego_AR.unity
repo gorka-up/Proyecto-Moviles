@@ -165,22 +165,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &43618903 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3852445129004302208, guid: 35f46ec05734d714e907b967770534e8, type: 3}
-  m_PrefabInstance: {fileID: 1758382643}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93083d9013527b349a7cf12f9c871206, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthUI
---- !u!1 &43757497 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3865708173158745589, guid: 35f46ec05734d714e907b967770534e8, type: 3}
-  m_PrefabInstance: {fileID: 1758382643}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &51550132
 GameObject:
   m_ObjectHideFlags: 0
@@ -193,7 +177,7 @@ GameObject:
   - component: {fileID: 51550134}
   - component: {fileID: 51550133}
   m_Layer: 5
-  m_Name: TimerText
+  m_Name: ScoreText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -372,7 +356,7 @@ MonoBehaviour:
   referenceLibrary: {fileID: 11400000, guid: dc572ed7e0cdc1a449e2f2bf4ae1b0b4, type: 2}
   prefabsList:
   - ImagenesInvocacion: SummonCircle2
-    prefab: {fileID: 43757497}
+    prefab: {fileID: 3865708173158745589, guid: 35f46ec05734d714e907b967770534e8, type: 3}
 --- !u!114 &357376214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -946,59 +930,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &1569988426
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1569988428}
-  - component: {fileID: 1569988427}
-  m_Layer: 0
-  m_Name: EnemyManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1569988427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569988426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24af4ec7ba2e8134c9a957d9aa401d5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemyHealth: 1000
-  bulletDamage: 100
-  enemyBullet: {fileID: 5107064339773858870, guid: 04c20f1b2075fb54699d262bfb548b53, type: 3}
-  jugador: {fileID: 357376218}
-  shootForce: 20
-  fireRate: 5
-  currentHealth: 1000
-  ui: {fileID: 43618903}
-  scoreText: {fileID: 51550133}
---- !u!4 &1569988428
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569988426}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: -0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1758382643
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1009,15 +940,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 456208487879970731, guid: 35f46ec05734d714e907b967770534e8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1174.7344
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 456208487879970731, guid: 35f46ec05734d714e907b967770534e8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 426.83075
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 456208487879970731, guid: 35f46ec05734d714e907b967770534e8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 2.188
       objectReference: {fileID: 0}
     - target: {fileID: 456208487879970731, guid: 35f46ec05734d714e907b967770534e8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1050,6 +981,10 @@ PrefabInstance:
     - target: {fileID: 3865708173158745589, guid: 35f46ec05734d714e907b967770534e8, type: 3}
       propertyPath: m_Name
       value: Bicho
+      objectReference: {fileID: 0}
+    - target: {fileID: 3865708173158745589, guid: 35f46ec05734d714e907b967770534e8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1282,7 +1217,6 @@ SceneRoots:
   - {fileID: 1988024179}
   - {fileID: 1345565693}
   - {fileID: 395956316}
-  - {fileID: 1569988428}
   - {fileID: 1887719229}
   - {fileID: 1758382643}
   - {fileID: 16652465}

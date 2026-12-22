@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TMPro;
 
 public class EnemyManager : MonoBehaviour
 {
@@ -20,9 +21,15 @@ public class EnemyManager : MonoBehaviour
     public TMPro.TextMeshProUGUI scoreText;
     private void Awake()
     {
+        var obj = GameObject.Find("ScoreText");
+        if (obj != null)
+        {
+            scoreText = obj.GetComponent<TextMeshProUGUI>();
+        }
         currentHealth = enemyHealth;
         ui.UpdateHealthbar(enemyHealth, currentHealth);
         enemyRenderer = GetComponentInChildren<Renderer>();
+        jugador = Camera.main.transform;
     }
 
     private void Update()
