@@ -1,7 +1,6 @@
 using System.Collections;
-using UnityEngine;
-using UnityEngine.UIElements;
 using TMPro;
+using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
@@ -11,14 +10,20 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private Transform jugador;
     [SerializeField] private float shootForce = 20f;
     [SerializeField] private float fireRate = 5f;
-    [SerializeField] float currentHealth;
+    [SerializeField] private float currentHealth;
 
-    private static float score = 1000;
+    private float score = 1000f;
+    private float elapsedTime;
+    private bool isDead;
 
     private Renderer enemyRenderer;
+    private Collider enemyCollider;
+    private Color originalColor = Color.white;
     private float timer;
+
     public EnemyHealthUI ui;
-    public TMPro.TextMeshProUGUI scoreText;
+    public TextMeshProUGUI scoreText;
+
     private void Awake()
     {
         var obj = GameObject.Find("ScoreText");
@@ -26,19 +31,47 @@ public class EnemyManager : MonoBehaviour
         {
             scoreText = obj.GetComponent<TextMeshProUGUI>();
         }
+
         currentHealth = enemyHealth;
-        ui.UpdateHealthbar(enemyHealth, currentHealth);
+        if (ui != null)
+        {
+            ui.UpdateHealthbar(enemyHealth, currentHealth);
+        }
+
+        enemyCollider = GetComponent<Collider>();
         enemyRenderer = GetComponentInChildren<Renderer>();
-        jugador = Camera.main.transform;
+        if (enemyRenderer != null)
+        {
+            originalColor = enemyRenderer.material.color;
+        }
+
+        if (jugador == null && Camera.main != null)
+        {
+            jugador = Camera.main.transform;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (enemyRenderer != null)
+        {
+            enemyRenderer.material.color = originalColor;
+        }
     }
 
     private void Update()
     {
+        if (isDead) return;
+        if (jugador == null && Camera.main != null)
+        {
+            jugador = Camera.main.transform;
+        }
         if (jugador == null) return;
 
-        Vector3 targetPos = jugador.position + Vector3.up;
+        Vector3 targetPos = jugador.position;
         transform.LookAt(targetPos);
-        float tiempo = Time.deltaTime;
+
+        elapsedTime += Time.deltaTime;
         timer += Time.deltaTime;
 
         if (timer >= fireRate)
@@ -47,21 +80,31 @@ public class EnemyManager : MonoBehaviour
             Shoot(targetPos);
         }
 
-        score -= Time.deltaTime;
+        score = Mathf.Max(0f, score - Time.deltaTime);
 
-        int minutes = Mathf.FloorToInt(tiempo / 60);
-        int seconds = Mathf.FloorToInt(tiempo % 60);
-        scoreText.text = $"{minutes:00}:{seconds:00}";
+        if (scoreText != null)
+        {
+            int minutes = Mathf.FloorToInt(elapsedTime / 60f);
+            int seconds = Mathf.FloorToInt(elapsedTime % 60f);
+            scoreText.text = $"{minutes:00}:{seconds:00}";
+        }
     }
 
     private void Shoot(Vector3 targetPos)
     {
         if (enemyBullet == null) return;
 
-        Vector3 spawnPos = transform.position + transform.forward * 0.5f;
-        Vector3 dir = (targetPos - spawnPos).normalized;
+        Vector3 dir = (targetPos - transform.position).normalized;
+        float offset = enemyCollider != null ? enemyCollider.bounds.extents.magnitude + 0.1f : 0.6f;
+        Vector3 spawnPos = transform.position + dir * offset;
 
         GameObject bullet = Instantiate(enemyBullet, spawnPos, Quaternion.LookRotation(dir));
+
+        if (enemyCollider != null && bullet.TryGetComponent(out Collider bulletCol))
+        {
+            Physics.IgnoreCollision(bulletCol, enemyCollider);
+        }
+
         if (bullet.TryGetComponent(out Rigidbody bulletRb))
         {
             bulletRb.AddForce(dir * shootForce, ForceMode.Impulse);
@@ -72,17 +115,24 @@ public class EnemyManager : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Bullet"))
-        {
-            currentHealth = enemyHealth -= bulletDamage;
-            ui.UpdateHealthbar(enemyHealth, currentHealth);
-            StartCoroutine(DamageFlash());
+        if (isDead || !collision.gameObject.CompareTag("Bullet")) return;
 
-            if (enemyHealth <= 0f)
-            {
-                SaveScore();
-                Destroy(gameObject);
-            }
+        Destroy(collision.gameObject);
+
+        currentHealth = Mathf.Max(0f, currentHealth - bulletDamage);
+        if (ui != null)
+        {
+            ui.UpdateHealthbar(enemyHealth, currentHealth);
+        }
+
+        StopAllCoroutines();
+        StartCoroutine(DamageFlash());
+
+        if (currentHealth <= 0f)
+        {
+            isDead = true;
+            SaveScore();
+            Destroy(gameObject);
         }
     }
 
@@ -92,14 +142,16 @@ public class EnemyManager : MonoBehaviour
         {
             enemyRenderer.material.color = Color.red;
             yield return new WaitForSeconds(0.5f);
-            enemyRenderer.material.color = Color.gray;
+            enemyRenderer.material.color = originalColor;
         }
     }
 
     private async void SaveScore()
     {
-
-        if (score == 0 || !GoogleAuthManager.Instance.isSignedIn)
+        if (score <= 0f ||
+            GoogleAuthManager.Instance == null ||
+            !GoogleAuthManager.Instance.isSignedIn ||
+            FirestoreManager.Instance == null)
         {
             return;
         }

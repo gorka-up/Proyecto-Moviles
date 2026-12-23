@@ -1,21 +1,25 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MobileShoot : MonoBehaviour
 {
-    [SerializeField] GameObject prefabMovil;
-    [SerializeField] float fuerzaDisparo;
-    [SerializeField] Camera camaraAR;
+    [SerializeField] private GameObject prefabMovil;
+    [SerializeField] private float fuerzaDisparo = 500f;
+    [SerializeField] private Camera camaraAR;
     public bool isStunned = false;
 
     private void Start()
     {
-       camaraAR = Camera.main;
+        if (camaraAR == null)
+        {
+            camaraAR = Camera.main;
+        }
     }
 
     private void Update()
     {
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
         {
             Shoot();
         }
@@ -23,13 +27,18 @@ public class MobileShoot : MonoBehaviour
 
     public void Shoot()
     {
-        if (isStunned) return;
+        if (isStunned || prefabMovil == null || camaraAR == null) return;
 
-        Vector3 bulletInstance = camaraAR.transform.position + camaraAR.transform.forward * 0.15f;
-        GameObject proyectil = Instantiate(prefabMovil, bulletInstance, camaraAR.transform.rotation);
+        Vector3 spawnPos = camaraAR.transform.position + camaraAR.transform.forward * 0.2f;
+        GameObject proyectil = Instantiate(prefabMovil, spawnPos, camaraAR.transform.rotation);
 
-        Rigidbody rb = proyectil.GetComponent<Rigidbody>();
-        if (rb != null)
+        Collider playerCol = camaraAR.GetComponent<Collider>();
+        if (playerCol != null && proyectil.TryGetComponent(out Collider bulletCol))
+        {
+            Physics.IgnoreCollision(bulletCol, playerCol);
+        }
+
+        if (proyectil.TryGetComponent(out Rigidbody rb))
         {
             rb.AddForce(camaraAR.transform.forward * fuerzaDisparo);
         }

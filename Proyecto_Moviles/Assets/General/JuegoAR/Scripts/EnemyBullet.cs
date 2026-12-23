@@ -6,8 +6,8 @@ public class EnemyBullet : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        // En XR, el collider puede estar en un hijo (como la cámara o el cuerpo),
-        // así que GetComponentInParent es muy práctico
+        if (collision.gameObject.GetComponentInParent<EnemyManager>() != null) return;
+
         MobileShoot player = collision.gameObject.GetComponentInParent<MobileShoot>();
         if (player != null)
         {

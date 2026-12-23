@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
@@ -17,7 +18,7 @@ public class ImageTracker : MonoBehaviour
     [Header("Configuración")]
     [SerializeField] private XRReferenceImageLibrary referenceLibrary;
     [SerializeField] private List<NamedPrefab> prefabsList;
-    //[SerializeField] private TextMeshProUGUI statusText;
+    [SerializeField] private TextMeshProUGUI debugText;
 
     private ARTrackedImageManager _trackedImageManager;
 
@@ -25,30 +26,27 @@ public class ImageTracker : MonoBehaviour
     {
         _trackedImageManager = GetComponent<ARTrackedImageManager>();
 
-        // Asignamos la librería si no se puso en el Inspector
         if (_trackedImageManager.referenceLibrary == null && referenceLibrary != null)
         {
             _trackedImageManager.referenceLibrary = referenceLibrary;
         }
     }
+
     private void OnEnable() => _trackedImageManager.trackablesChanged.AddListener(OnTrackablesChanged);
     private void OnDisable() => _trackedImageManager.trackablesChanged.RemoveListener(OnTrackablesChanged);
 
-    void OnTrackablesChanged(ARTrackablesChangedEventArgs<ARTrackedImage> eventArgs)
+    private void OnTrackablesChanged(ARTrackablesChangedEventArgs<ARTrackedImage> eventArgs)
     {
-        // 1. Cuando se detecta una imagen por primera vez
         foreach (var trackedImage in eventArgs.added)
         {
             SpawnPrefab(trackedImage);
         }
 
-        // 2. Cuando la imagen se mueve o cambia su estado de tracking
         foreach (var trackedImage in eventArgs.updated)
         {
             UpdateVisibility(trackedImage);
         }
 
-        // 3. Cuando el sistema elimina la referencia del marcador
         foreach (var removedPair in eventArgs.removed)
         {
             ARTrackedImage trackedImage = removedPair.Value;
@@ -56,46 +54,48 @@ public class ImageTracker : MonoBehaviour
             {
                 trackedImage.transform.GetChild(0).gameObject.SetActive(false);
             }
-            Debug.Log("Marcador perdido");
+            SetDebug("Marcador perdido");
         }
+    }
 
-        void SpawnPrefab(ARTrackedImage trackedImage)
+    private void SpawnPrefab(ARTrackedImage trackedImage)
+    {
+        if (trackedImage.transform.childCount > 0) return;
+
+        string imgName = trackedImage.referenceImage.name;
+
+        foreach (var item in prefabsList)
         {
-            string imgName = trackedImage.referenceImage.name;
-
-            foreach (var item in prefabsList)
-            {     
-                // Instanciamos como hijo del ARTrackedImage para heredar posición y rotación
-                if (item.ImagenesInvocacion == imgName)
-                {
-
-                    GameObject instance = Instantiate(item.prefab, trackedImage.transform);
-                    instance.transform.localPosition = new Vector3(0f, 0.01f, 0f);
-                    instance.transform.localRotation = Quaternion.identity;
-                    Debug.Log($"Detectado: {imgName}");
-                    break;
-                }
-            }
-        }
-
-        void UpdateVisibility(ARTrackedImage trackedImage)
-        {
-            if (trackedImage.transform.childCount > 0)
+            if (item.ImagenesInvocacion == imgName && item.prefab != null)
             {
-                // Solo mostramos el objeto si el tracking es fiable 
-                bool isTracking = trackedImage.trackingState == TrackingState.Tracking;
-                trackedImage.transform.GetChild(0).gameObject.SetActive(isTracking);
-                string imgName = trackedImage.referenceImage.name;
-
-                if (isTracking)
-                {
-                    Debug.Log($"Rastreando: {imgName}");
-                }
-                else
-                {
-                    Debug.Log($"Tracking limitado: {imgName}");
-                }
+                GameObject instance = Instantiate(item.prefab, trackedImage.transform);
+                instance.transform.localPosition = new Vector3(0f, 0.01f, 0f);
+                instance.transform.localRotation = Quaternion.identity;
+                SetDebug($"Detectado: {imgName} ({trackedImage.trackingState})");
+                break;
             }
+        }
+    }
+
+    private void UpdateVisibility(ARTrackedImage trackedImage) // Actualiza la visibilidad del prefab asociado al score
+    {
+        string imgName = trackedImage.referenceImage.name;
+        bool isTracking = trackedImage.trackingState == TrackingState.Tracking;
+
+        if (trackedImage.transform.childCount > 0)
+        {
+            trackedImage.transform.GetChild(0).gameObject.SetActive(isTracking);
+        }
+
+        SetDebug($"{imgName}: {trackedImage.trackingState}");
+    }
+
+    private void SetDebug(string msg)
+    {
+        Debug.Log(msg);
+        if (debugText != null)
+        {
+            debugText.text = msg;
         }
     }
 }

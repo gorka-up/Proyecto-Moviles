@@ -313,11 +313,9 @@ GameObject:
   - component: {fileID: 357376218}
   - component: {fileID: 357376217}
   - component: {fileID: 357376216}
-  - component: {fileID: 357376215}
   - component: {fileID: 357376214}
   - component: {fileID: 357376213}
   - component: {fileID: 357376212}
-  - component: {fileID: 357376219}
   m_Layer: 0
   m_Name: XR Origin (Mobile AR)
   m_TagString: Untagged
@@ -356,7 +354,8 @@ MonoBehaviour:
   referenceLibrary: {fileID: 11400000, guid: dc572ed7e0cdc1a449e2f2bf4ae1b0b4, type: 2}
   prefabsList:
   - ImagenesInvocacion: SummonCircle2
-    prefab: {fileID: 3865708173158745589, guid: 35f46ec05734d714e907b967770534e8, type: 3}
+    prefab: {fileID: 1758382644}
+  debugText: {fileID: 0}
 --- !u!114 &357376214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -373,25 +372,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_SerializedLibrary: {fileID: 11400000, guid: dc572ed7e0cdc1a449e2f2bf4ae1b0b4, type: 2}
-  m_MaxNumberOfMovingImages: 0
+  m_MaxNumberOfMovingImages: 1
   m_TrackedImagePrefab: {fileID: 0}
---- !u!114 &357376215
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 357376211}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1760703bbd54c04488a8d10600262ab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARPlaneManager
-  <trackablesChanged>k__BackingField:
-    m_PersistentCalls:
-      m_Calls: []
-  m_PlanePrefab: {fileID: 0}
-  m_DetectionMode: -1
 --- !u!114 &357376216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,29 +421,6 @@ Transform:
   - {fileID: 1901510601}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &357376219
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 357376211}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &395956313
 GameObject:
   m_ObjectHideFlags: 0
@@ -556,6 +515,7 @@ GameObject:
   - component: {fileID: 453392281}
   - component: {fileID: 453392280}
   - component: {fileID: 453392279}
+  - component: {fileID: 453392285}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -828,6 +788,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1901510601}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &453392285
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453392277}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1345565689
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,6 +974,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 35f46ec05734d714e907b967770534e8, type: 3}
+--- !u!1 &1758382644 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3865708173158745589, guid: 35f46ec05734d714e907b967770534e8, type: 3}
+  m_PrefabInstance: {fileID: 1758382643}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1887719226
 GameObject:
   m_ObjectHideFlags: 0
